@@ -39,8 +39,8 @@ def check_links() -> None:
             if url.startswith(("http:", "https:", "mailto:", "#", "data:")):
                 continue
             path = unquote(urlparse(url).path)
-            if page.name == "404.html" and path.startswith("/gensou-shuppan-web/"):
-                target = ROOT / path[len("/gensou-shuppan-web/"):]
+            if page.name == "404.html" and path.startswith("/phonetics-library/"):
+                target = ROOT / path[len("/phonetics-library/"):]
             else:
                 target = (page.parent / path).resolve()
             if target.is_dir():

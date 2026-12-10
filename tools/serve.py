@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""手元での確認用。GitHub Pages と同じく /gensou-shuppan-web/ の下に配信する。
-python3 tools/serve.py → http://localhost:8765/gensou-shuppan-web/"""
+"""手元での確認用。GitHub Pages と同じく /phonetics-library/ の下に配信する。
+python3 tools/serve.py → http://localhost:8765/phonetics-library/"""
 import functools, http.server, os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
-        prefix = "/gensou-shuppan-web"
+        prefix = "/phonetics-library"
         if path.startswith(prefix):
             path = path[len(prefix):] or "/"
         return super().translate_path(path)

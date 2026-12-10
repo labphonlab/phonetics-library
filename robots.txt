@@ -1,5 +1,5 @@
 User-agent: *
-Disallow: /gensou-shuppan-web/dl/
+Disallow: /phonetics-library/dl/
 Disallow: /dl/
 
-Sitemap: https://labphonlab.github.io/gensou-shuppan-web/sitemap.xml
+Sitemap: https://labphonlab.github.io/phonetics-library/sitemap.xml

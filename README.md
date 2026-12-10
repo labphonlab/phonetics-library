@@ -1,9 +1,11 @@
 # 語音出版 サイト
 
 語音出版の公式サイト。叢書「音声学ライブラリ」・アプリ・サポート・お問い合わせ。
-公開URL：https://labphonlab.github.io/gensou-shuppan-web/
+公開URL：https://labphonlab.github.io/phonetics-library/
 
-（リポジトリ名と URL の `gensou-shuppan-web` は刊行済みの本に印刷されているので変えない）
+（2026-12-10 に旧サイト `labphonlab.github.io/gensou-shuppan-web/` から移した。旧名「言叢出版」の読みを URL に残さないため。
+旧サイトは初版の読者のために残し、ページを転送、`dl/` の ZIP はそのまま置く。経緯は
+`~/Projects/books/_shared/series/onseigaku-library/site-move/README.md`）
 
 - GitHub Pages がリポジトリをそのまま配信する（Pages 側のビルドはない）
 - HTML は `tools/build.py` で生成し、生成物もコミットする。**生成されたページを手で直さない**
@@ -14,7 +16,7 @@
 ```bash
 python3 tools/build.py   # data/ と src/ から全ページを生成
 python3 tools/check.py   # リンク切れ・旧屋号の残り・正本（works.yaml / series.yaml）との食い違い
-python3 tools/serve.py   # http://localhost:8765/gensou-shuppan-web/ で確認
+python3 tools/serve.py   # http://localhost:8765/phonetics-library/ で確認
 ```
 
 | 変えたいもの | 直す場所 |

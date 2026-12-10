@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://labphonlab.github.io/gensou-shuppan-web/"
+SITE = "https://labphonlab.github.io/phonetics-library/"
 CAT = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
 
 # お問い合わせフォームの送信先（Google フォーム。所有者 = 語音出版の窓口アカウント）。
@@ -609,7 +609,7 @@ def build_404():
     page("404.html", title="ページが見つかりません", description="ページが見つかりません。", body=body, noindex=True)
     p = ROOT / "404.html"
     s = p.read_text(encoding="utf-8")
-    s = re.sub(r'(href|src)="(?!https?:|#|/)(\./)?', lambda m: f'{m.group(1)}="/gensou-shuppan-web/', s)
+    s = re.sub(r'(href|src)="(?!https?:|#|/)(\./)?', lambda m: f'{m.group(1)}="/phonetics-library/', s)
     p.write_text(s, encoding="utf-8")
 
 
@@ -636,7 +636,7 @@ def build_sitemap():
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
         encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /gensou-shuppan-web/dl/\nDisallow: /dl/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nDisallow: /phonetics-library/dl/\nDisallow: /dl/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
     print("wrote sitemap.xml robots.txt")
 
 

@@ -20,7 +20,7 @@
 const VERSION = "f0-quest-1";
 let consentGranted = false;
 const jsPsych = initJsPsych({
-  // 公開するときは、ここを所属機関のサーバへの保存に置き換える
+  // 教材デモの回答は端末にだけ保存する
   on_finish: () => {
     if (consentGranted) jsPsych.data.get().localSave("csv", "result.csv");
   },
@@ -30,11 +30,11 @@ const task = AdaptTask.createTask(STIMULI,
 
 const consent = {
   type: jsPsychHtmlButtonResponse,
-  // 文面は所属機関の様式に合わせて書き換える
+  // 公開デモの案内
   stimulus: `<h2>第17章の教材デモ</h2>
     <p>2つの音の高さを聞き分ける実験です。</p>
-    <p>記録するのは、回答、反応時間、ブラウザと画面と音声出力の情報です。
-    氏名とメールアドレスは尋ねません。</p>
+    <p>回答、反応時間、ブラウザ・画面・音声出力の設定を記録します。
+    結果は終了時にこの端末にCSVで保存されます。結果をサーバーへ送信する処理はありません。</p>
     <p>途中でやめるときは、このタブを閉じてください。</p>`,
   choices: ["同意して始める", "同意しない"],
   data: { part: "consent" },
